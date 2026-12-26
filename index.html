@@ -1168,6 +1168,12 @@ main {
   }
   .analytics-preferences { padding: 4px 8px; border-color: #514525; font-size: 12px; }
 </style>
+<style>
+  .club-returning-entry { display: block; width: 100%; margin: 14px 0 18px; padding: 12px;
+    background: transparent; color: #e2bf68; border: 1px solid #66512a;
+    border-radius: 10px; font: bold 15px Arial, sans-serif; cursor: pointer; }
+  .club-returning-entry:focus-visible { outline: 2px solid #e2bf68; outline-offset: 3px; }
+</style>
 </head>
 <body>
   <aside class="analytics-consent" id="analytics-consent" role="dialog" aria-label="Preferências de medição" hidden>
@@ -1218,6 +1224,7 @@ main {
     <h2>Entra no Ben & Ana Club</h2>
     <p>Faz parte da nossa comunidade e recebe novidades sobre dança, música e eventos.</p>
 
+    <button class="club-returning-entry" type="button" onclick="entrarAlunoExistente()" data-i18n="clube-ja-inscrito">Já estou inscrito — entrar na área de alunos</button>
     <form id="formulario-clube">
       <label for="primeiro-nome">Primeiro nome</label>
       <input type="text" id="primeiro-nome" name="primeiro-nome" placeholder="O teu primeiro nome" required>
@@ -1606,6 +1613,7 @@ if (idiomaFrances) {
   document.documentElement.lang = "fr";
   const traducoes = {
     "clube-aderir": "REJOINDRE LE CLUB",
+    "clube-ja-inscrito": "Déjà inscrit — accéder à mon espace élèves",
     "voltar-video": "RETOUR À LA VIDÉO",
     "evento-inscricao": "S’INSCRIRE À L’ÉVÉNEMENT",
     "evento-facebook": "VOIR L’ÉVÉNEMENT SUR FACEBOOK",
@@ -1614,6 +1622,12 @@ if (idiomaFrances) {
   document.querySelectorAll("[data-i18n]").forEach((elemento) => {
     elemento.textContent = traducoes[elemento.dataset.i18n] || elemento.textContent;
   });
+}
+
+function entrarAlunoExistente() {
+  // A entrada é indicada pelo próprio aluno, sem criar um novo registo.
+  try { localStorage.setItem("benAnaMembro", "sim"); } catch {}
+  window.location.href = "membros.html";
 }
 
 function abrirClube() {
