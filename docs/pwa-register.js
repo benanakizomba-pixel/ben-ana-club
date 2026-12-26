@@ -1,5 +1,6 @@
 (() => {
   let installPrompt = null;
+  let updateInstallAction = () => {};
   const isIOS = /iPad|iPhone|iPod/i.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const isAndroid = /Android/i.test(navigator.userAgent);
@@ -9,6 +10,7 @@
   window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
     installPrompt = event;
+    updateInstallAction();
   });
 
   if ('serviceWorker' in navigator) {
@@ -59,27 +61,36 @@
         : '<li>No Android, abre no Chrome e procura Instalar aplicação no menu.</li><li>No iPhone, abre no Safari, toca em Partilhar e escolhe Adicionar ao ecrã principal.</li>';
     dialog.innerHTML = '<h2 id="club-install-title">Instalar o Club</h2>' +
       '<p>Se estiveres no WhatsApp ou Instagram, abre primeiro o link no navegador.</p>' +
-      '<ol>' + steps + '</ol><button type="button" class="club-install-close">Fechar</button>';
+      '<ol>' + steps + '</ol><button type="button" class="club-install-button" hidden>Instalar app</button> ' +
+      '<button type="button" class="club-install-close">Fechar</button>';
     document.body.append(dialog);
-    dialog.querySelector('button').addEventListener('click', () => dialog.close());
-    card.querySelector('button').addEventListener('click', async () => {
+    const nativeButton = dialog.querySelector('.club-install-button');
+    updateInstallAction = () => { nativeButton.hidden = !installPrompt; };
+    updateInstallAction();
+    dialog.querySelector('.club-install-close').addEventListener('click', () => dialog.close());
+    async function install() {
       if (installPrompt) {
         const prompt = installPrompt;
         installPrompt = null;
+        updateInstallAction();
         try {
           await prompt.prompt();
           await prompt.userChoice;
+          if (dialog.open) dialog.close();
           return;
         } catch (error) {
           console.error('Não foi possível abrir a instalação:', error);
         }
       }
-      dialog.showModal();
-    });
+      if (!dialog.open) dialog.showModal();
+    }
+    nativeButton.addEventListener('click', install);
+    card.querySelector('button').addEventListener('click', install);
     window.addEventListener('appinstalled', () => {
       card.remove();
       dialog.remove();
       installPrompt = null;
+      updateInstallAction = () => {};
     });
     if (new URLSearchParams(location.search).get('install') === '1') dialog.showModal();
   }
