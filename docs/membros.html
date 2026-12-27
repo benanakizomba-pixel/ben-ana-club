@@ -220,7 +220,18 @@
       </p>
     </section>
 
-    <section class="card">
+<section class="card club-messages" id="mensagens" aria-labelledby="mensagens-titulo">
+      <h3 id="mensagens-titulo" data-i18n="mensagens-titulo">💬 Mensagens para o Ben &amp; Ana</h3>
+      <p data-i18n="mensagens-descricao">Tens uma dúvida, uma sugestão de música ou queres falar connosco? Escreve a tua mensagem e escolhe como enviar.</p>
+      <label for="mensagem-club" data-i18n="mensagens-label">A tua mensagem</label>
+      <textarea id="mensagem-club" rows="4" placeholder="Escreve aqui a tua mensagem…"></textarea>
+      <div class="mensagens-acoes">
+        <a class="whatsapp-contact-button" id="mensagem-whatsapp" href="https://wa.me/351964573054" target="_blank" rel="noopener noreferrer" data-i18n="mensagens-whatsapp">Enviar pelo WhatsApp</a>
+        <a class="whatsapp-contact-button email-contact" id="mensagem-email" href="mailto:ben.ana.kizomba@gmail.com" data-i18n="mensagens-email">Enviar por email</a>
+      </div>
+      <p class="mensagens-nota" data-i18n="mensagens-nota">A mensagem abre no WhatsApp ou no teu email para confirmares o envio.</p>
+    </section>
+        <section class="card">
       <h3 data-i18n="top5-titulo">🎶 “Foi só um olhar” — Ao vivo no Eiffel Tower Kizomba Festival</h3>
       <p data-i18n="top5-descricao">A nossa nova música original, ao vivo no Eiffel Tower Kizomba Festival. Diz-nos nos comentários o que achaste! ❤️</p>
       <div class="playlist-player">
@@ -386,15 +397,6 @@
       </a>
     </blockquote>
   </div>
-</section>
-<section class="card whatsapp-contact" aria-labelledby="whatsapp-contact-title">
-  <h3 id="whatsapp-contact-title" data-i18n="whatsapp-titulo">Fala connosco pelo WhatsApp</h3>
-  <p data-i18n="whatsapp-descricao">Tens alguma dúvida? Envia-nos uma mensagem e teremos todo o gosto em ajudar.</p>
-  <a class="whatsapp-contact-button"
-     href="https://wa.me/351964573054?text=Ol%C3%A1%21%20Vim%20da%20%C3%81rea%20de%20Alunos%20do%20BEN%20%26%20ANA%20CLUB%20e%20gostaria%20de%20falar%20convosco."
-     target="_blank" rel="noopener noreferrer" data-i18n="whatsapp-botao">
-    FALAR CONNOSCO NO WHATSAPP
-  </a>
 </section>
 <script async src="https://www.instagram.com/embed.js"></script>
 
@@ -774,6 +776,12 @@ document.querySelectorAll('.faro-lesson-option').forEach(ligarBotaoAula);
       "mais-datas": "Playlist complète",
       "instagram-ver": "CLIQUEZ POUR VOIR",
       "instagram-perfil": "Voir le profil @benyanakizomba sur Instagram",
+      "mensagens-titulo": "💬 Messages à Ben et Ana",
+      "mensagens-descricao": "Une question ou une suggestion musicale ? Écris ton message et choisis comment l’envoyer.",
+      "mensagens-label": "Ton message",
+      "mensagens-whatsapp": "Envoyer sur WhatsApp",
+      "mensagens-email": "Envoyer par e-mail",
+      "mensagens-nota": "Ton message s’ouvre dans WhatsApp ou ton application e-mail pour confirmer l’envoi.",
       "whatsapp-titulo": "Contactez-nous sur WhatsApp",
       "whatsapp-descricao": "Une question ? Envoyez-nous un message, nous serons ravis de vous aider.",
       "whatsapp-botao": "NOUS ÉCRIRE SUR WHATSAPP",
@@ -818,5 +826,28 @@ document.querySelectorAll('.faro-lesson-option').forEach(ligarBotaoAula);
   })();
   </script>
   <script src="pwa-register.js" defer></script>
+<style>
+.club-messages { border-color: #b69848; }
+.club-messages label { display: block; color: #e2bf68; margin-bottom: 8px; }
+.club-messages textarea { box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #66512a; border-radius: 10px; background: #191919; color: #fff; font: inherit; resize: vertical; }
+.mensagens-acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.mensagens-acoes a { flex: 1; min-width: 130px; }
+.mensagens-acoes .email-contact { background: #d9b658; color: #17120a; }
+.club-messages .mensagens-nota { font-size: 13px; color: #bbb; }
+</style>
+<script>
+(function () {
+  const campo = document.getElementById('mensagem-club');
+  const whatsapp = document.getElementById('mensagem-whatsapp');
+  const email = document.getElementById('mensagem-email');
+  function atualizar() {
+    const texto = campo.value.trim() || 'Olá Ben & Ana! Gostaria de falar convosco.';
+    whatsapp.href = 'https://wa.me/351964573054?text=' + encodeURIComponent(texto);
+    email.href = 'mailto:ben.ana.kizomba@gmail.com?subject=' + encodeURIComponent('Mensagem do Ben & Ana Club') + '&body=' + encodeURIComponent(texto);
+  }
+  campo.addEventListener('input', atualizar);
+  atualizar();
+})();
+</script>
 </body>
 </html>
