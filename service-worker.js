@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ben-ana-club-v78';
+const CACHE_NAME = 'ben-ana-club-v79';
 const APP_SHELL = [
   './',
   './index.html',
