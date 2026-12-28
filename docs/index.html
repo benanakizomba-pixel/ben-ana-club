@@ -1268,8 +1268,25 @@ main {
   <article class="novidades-card" style="margin:18px 0;padding:20px;background:#101010;border:1px solid #d8b45a;border-radius:14px;">
     <h3 style="margin:0 0 8px;color:#d8b45a;">Novidades</h3>
     <p>Vê o último vídeo do Ben &amp; Ana Club no Facebook.</p>
-    <a class="event-ticket-link" href="https://www.facebook.com/share/r/19LPejk9ny/" target="_blank" rel="noopener noreferrer">Ver vídeo no Facebook</a>
-  </article>
+    <div style="max-width:380px;margin:12px auto;">
+      <div id="facebook-reel-player" style="aspect-ratio:9/16;background:#191919;border:1px solid #65552f;border-radius:12px;overflow:hidden;display:grid;place-items:center;">
+        <button type="button" id="play-facebook-reel" style="background:#d8b45a;color:#111;border:0;border-radius:24px;padding:14px 20px;font-weight:bold;cursor:pointer;">▶ Reproduzir no Facebook</button>
+      </div>
+    </div>
+    <p style="font-size:0.9em;">Ao reproduzir, será carregado o leitor do Facebook.</p>
+    <a class="event-ticket-link" href="https://www.facebook.com/share/r/19LPejk9ny/" target="_blank" rel="noopener noreferrer">Abrir vídeo no Facebook</a>
+    <script>
+      document.getElementById('play-facebook-reel').addEventListener('click', function () {
+        const container = document.getElementById('facebook-reel-player');
+        const player = document.createElement('iframe');
+        player.src = 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent('https://www.facebook.com/reel/30011812981775945/') + '&show_text=false';
+        player.title = 'Vídeo Ben & Ana Club no Facebook';
+        player.allow = 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
+        player.allowFullscreen = true;
+        player.style.cssText = 'width:100%;height:100%;border:0;';
+        container.replaceChildren(player);
+      }, { once: true });
+    </script>  </article>
 
   <article class="event-feature" id="viagem-djerba-2027">
     <div class="event-feature-posters single-poster">
